@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Buku Kota Seribu Pintu</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -50,6 +51,19 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .restart.show { display: block; }
 .help { width: min(100%, 440px); color: var(--muted); font-size: .8rem; margin: 0; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .feed, .pages { scroll-behavior: auto; } }
+/* Phones (decision 122): the book fills the whole screen like TikTok; the title, buttons and help line go, since the
+   reader swipes with a finger. Pictures still use contain, so no card text is cut; a thin black band may stay above
+   and below on screens longer than 9:16. Wider screens keep the phone frame and the buttons. */
+@media (max-width: 600px) {
+  html, body { overflow: hidden; }
+  body { margin: 0; padding: 0; gap: 0; height: 100vh; height: 100dvh; }
+  header, nav, .help { display: none; }
+  .phone { width: 100vw; max-width: none; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0;
+    box-shadow: none; }
+  .label { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .count { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .dots { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+}
 
 .locked .feed { overflow-y: hidden; }
 .locked .post.ended .pages { overflow-x: hidden; }
