@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skuad Mustika: perjalanan lima minggu</title>
+<meta name="claude:search" content="Ringkasan perjalanan saga buku pengembaraan pilih-sendiri Skuad Mustika: lima wira Malaysia, lima Mustika, lima tempat dalam lima minggu. Peta laluan dari Kuala Lumpur ke Melaka, Taman Negara, Gunung Kinabalu dan Gua Mulu, dengan kad wira dan jadual mingguan. Gaya poster malam berbintang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1024;--band:#131a38;--ink:#eef1ff;--dim:#aab3d8;--acc:#ffd54a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 12px;letter-spacing:.5px}
+h1{font-size:clamp(40px,7vw,64px)}h2{font-size:clamp(30px,4.5vw,42px)}
+main>section{padding:40px 16px}main>section>div{max-width:1180px;margin:auto}
+.hero{background:radial-gradient(ellipse at 70% 30%,#24306b 0,#0b1024 70%)}
+.hero p{max-width:62ch;color:var(--dim);font-size:17px}
+svg{width:100%;height:auto;display:block}
+.band{background:var(--band)}
+.weeks{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.wk{background:#0b1024;border-radius:14px;padding:18px;border-top:6px solid var(--c)}
+.wk b{display:block;font-family:"Bebas Neue",sans-serif;font-size:28px;font-weight:400;color:var(--c)}
+.wk a{display:inline-block;margin-top:4px;padding:10px 16px;border-radius:999px;background:var(--c);color:#0b1024;font-weight:700;text-decoration:none}
+.wk small{color:var(--dim);display:block;margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.chain span{background:#0b1024;border:2px solid #2c3770;border-radius:999px;padding:6px 14px}
+.chain i{color:var(--acc);font-style:normal}
+.note{color:var(--dim);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div>
+<h1>Skuad Mustika: lima minggu, satu Malaysia</h1>
+<p>Gerhana, ahli sihir purba, mencuri lima Mustika untuk menelan matahari. Lima wira hilang kuasa, dan cuma kau, Wira Keenam, boleh menyentuh Mustika tanpa terbakar. Satu cerita panjang dipecah kepada lima siri: setiap minggu satu tempat, satu wira, satu Mustika. Tamat satu siri, kau dapat nama rahsia Mustika itu, dan nama itulah kata laluan siri seterusnya.</p>
+<svg id="map" viewBox="-150 0 1150 520" role="img" aria-label="Peta laluan Skuad Mustika dari Kuala Lumpur ke Gua Mulu"></svg>
+</div></section>
+
+<section class="band"><div>
+<h2>Jadual mingguan</h2>
+<div class="weeks" id="weeks"></div>
+<div class="chain" id="chain"></div>
+<p class="note">Tiada ganjaran kecil di tengah jalan. Ganjaran hanya di hujung Siri 5, untuk yang menamatkan kelima-lima siri.</p>
+</div></section>
+</main>
+<script>
+{
+const W=[
+ {n:1,t:"Kota Gelap",p:"Kuala Lumpur",h:"Kilat",r:"penghantar makanan, wira paling laju",m:"Mustika Petir",c:"#ffd54a",x:250,y:265,dx:-28,dy:0,a:"end",s:"Bandar gelap gelita. Terowong LRT, panel suis, dan Menara Seri Langit."},
+ {n:2,t:"Selat Berkabus",p:"Melaka",h:"Ombak",r:"penyelam muda, wira air",m:"Mustika Samudera",c:"#5fb4ff",x:285,y:345,dx:28,dy:0,a:"start",s:"Kabus menutup selat. Rumah api, terumbu karang dan Kapal Gerhana."},
+ {n:3,t:"Rimba Tua",p:"Taman Negara, Pahang",h:"Rimau",r:"pesilat, kekuatan harimau",m:"Mustika Rimba",c:"#62d98a",x:320,y:185,dx:28,dy:0,a:"start",s:"Hutan hujan tertua. Jambatan kanopi, gong tok batin dan Pokok Tualang Tua."},
+ {n:4,t:"Puncak Angin",p:"Gunung Kinabalu, Sabah",h:"Helang",r:"pemain wau, wira terbang",m:"Mustika Angin",c:"#d6ecff",x:830,y:110,dx:-28,dy:0,a:"end",s:"Pendakian malam. Tujuh prasasti, ribut di puncak, dan kejar di awan."},
+ {n:5,t:"Gua Gerhana",p:"Gua Mulu, Sarawak",h:"Suria",r:"pemandu gua, cahaya dari tapak tangan",m:"Mustika Cahaya",c:"#ffb347",x:700,y:250,dx:0,dy:52,a:"middle",s:"Pertempuran terakhir. Semua yang kau pelajari dari empat siri lepas diuji di sini."}
+];
+const svg=document.getElementById("map");
+const land=`<path d="M190 70 C230 60 270 90 300 120 C340 150 360 200 350 250 C340 300 320 340 300 370 C285 395 265 410 250 395 C235 370 225 330 215 290 C205 250 185 200 180 150 C176 115 175 85 190 70Z" fill="#1d2a57"/>
+<path d="M560 250 C600 200 660 170 720 150 C770 130 810 90 860 70 C900 60 930 90 915 130 C900 170 880 200 860 240 C840 290 800 330 740 350 C690 365 630 360 590 330 C560 310 545 280 560 250Z" fill="#1d2a57"/>`;
+const pts=W.map(w=>`${w.x},${w.y}`).join(" ");
+svg.innerHTML=land+
+ `<polyline points="${pts}" fill="none" stroke="#ffffff55" stroke-width="3" stroke-dasharray="8 10"/>`+
+ W.map(w=>`<circle cx="${w.x}" cy="${w.y}" r="22" fill="${w.c}" opacity=".25"/><circle cx="${w.x}" cy="${w.y}" r="11" fill="${w.c}"/>
+ <text x="${w.x+w.dx}" y="${w.y+w.dy-4}" fill="#eef1ff" font-family="Bebas Neue,sans-serif" font-size="26" text-anchor="${w.a}">Minggu ${w.n}: ${w.p}</text>
+ <text x="${w.x+w.dx}" y="${w.y+w.dy+20}" fill="${w.c}" font-family="Nunito Sans,sans-serif" font-size="17" text-anchor="${w.a}">${w.h} · ${w.m}</text>`).join("")+
+ `<text x="420" y="470" fill="#aab3d8" font-family="Nunito Sans,sans-serif" font-size="16" text-anchor="middle">Semenanjung · Laut China Selatan · Borneo</text>`;
+document.getElementById("weeks").innerHTML=W.map(w=>`<div class="wk" style="--c:${w.c}"><small>Minggu ${w.n} · ${w.p}</small><b>Siri ${w.n}: ${w.t}</b><p><strong>${w.h}</strong>, ${w.r}. Misi: rampas semula ${w.m}.</p><p>${w.s}</p><a href="../skuad-mustika-siri-${w.n}/">Main Siri ${w.n}</a></div>`).join("");
+document.getElementById("chain").innerHTML=W.map(w=>`<span>Siri ${w.n}</span>`).join('<i>kata laluan</i>')+'<i>ganjaran</i>';
+}
+</script>
+</body>
+</html>

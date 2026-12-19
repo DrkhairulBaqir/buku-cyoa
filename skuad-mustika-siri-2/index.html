@@ -1,0 +1,285 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buku Skuad Mustika · Siri 2: Selat Berkabus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* One phone screen in the middle; posts stack vertically (swipe up = next post), pages scroll sideways inside a post.
+   A deliberately single dark look, like the TikTok app. */
+:root {
+  --ground: #111316; --screen: #000; --ink: #f4f1ec; --muted: #a7adb6; --accent: #ffcd3c; --start: #e8463c;
+  --chip: rgba(0,0,0,.55);
+  --display: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --body: "Nunito", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); display: flex; flex-direction: column;
+  align-items: center; gap: 12px; padding-block: 12px; overflow-x: hidden; width: 100%; padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); box-sizing: border-box; }
+header { width: min(100%, 440px); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+h1 { font-family: var(--display); font-size: 1.35rem; margin: 0; color: var(--accent); text-wrap: balance; }
+header p { margin: 0; color: var(--muted); font-size: .85rem; }
+/* The screen is sized by its height, which never exceeds the space left on screen or what the width allows, so the
+   whole 9:16 page always fits; pictures use contain, so nothing is ever cut off. */
+.phone { position: relative; flex: none; aspect-ratio: 9 / 16; width: auto; max-width: 100%;
+  height: min(calc(100vh - 170px), calc((100vw - 32px) * 16 / 9), 782px);
+  height: min(calc(100svh - 170px), calc((100vw - 32px) * 16 / 9), 782px);
+  border-radius: 22px; overflow: hidden; background: var(--screen); box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+.feed { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; overscroll-behavior: contain; scrollbar-width: none; }
+.feed::-webkit-scrollbar, .pages::-webkit-scrollbar { display: none; }
+.post { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.pages { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0; }
+.pages img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; background: var(--screen);
+  scroll-snap-align: start; min-width: 0; display: block; }
+.label { position: absolute; top: 10px; left: 10px; background: var(--chip); padding: 4px 10px; border-radius: 999px;
+  font-size: .78rem; font-weight: 700; pointer-events: none; }
+.label.start { background: var(--start); }
+.count { position: absolute; top: 10px; right: 10px; background: var(--chip); padding: 4px 10px; border-radius: 999px;
+  font-size: .78rem; font-variant-numeric: tabular-nums; pointer-events: none; }
+.dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 4px;
+  flex-wrap: wrap; padding: 0 30px; pointer-events: none; }
+.dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.4); }
+.dots i.on { background: #fff; }
+nav { width: min(100%, 440px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+@media (max-width: 520px) { nav { grid-template-columns: repeat(2, 1fr); } }
+button { font: 700 .9rem var(--body); color: var(--ink); background: #23272e; border: 1px solid #343a43;
+  border-radius: 12px; padding: 10px 4px; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.restart { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); display: none; z-index: 2;
+  background: var(--start); color: #fff; border: 2px solid #fff; border-radius: 999px; padding: 12px 22px;
+  font-size: 1rem; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.restart.show { display: block; }
+.help { width: min(100%, 440px); color: var(--muted); font-size: .8rem; margin: 0; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .feed, .pages { scroll-behavior: auto; } }
+/* Phones (decision 122): the book fills the whole screen like TikTok; the title, buttons and help line go, since the
+   reader swipes with a finger. Pictures still use contain, so no card text is cut; a thin black band may stay above
+   and below on screens longer than 9:16. Wider screens keep the phone frame and the buttons. */
+@media (max-width: 600px) {
+  html, body { overflow: hidden; }
+  body { margin: 0; padding: 0; gap: 0; height: 100vh; height: 100dvh; }
+  header, nav, .help { display: none; }
+  .phone { width: 100vw; max-width: none; height: 100vh; height: 100dvh; aspect-ratio: auto; border-radius: 0;
+    box-shadow: none; }
+  /* the notch gap; 0 inside another app's frame (a Claude artifact), which already sits below its own bar */
+  :root { --safe-top: env(safe-area-inset-top, 0px); }
+  html.framed { --safe-top: 0px; }
+  .label { top: calc(10px + var(--safe-top)); }
+  .count { top: calc(10px + var(--safe-top)); }
+  .dots { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  /* decision 131 (second amendment): the page sits at the top of the screen, so nothing is left above it; the space
+     left below, if the screen is longer than 9:16, takes the colour of the page's bottom edge */
+  .pages img { object-position: center top; background: var(--c2, #000); }
+}
+
+.locked .feed { overflow-y: hidden; }
+.locked .post.ended .pages { overflow-x: hidden; }
+.locked nav button { opacity: .35; pointer-events: none; }
+.restart { top: auto; bottom: 34px; font-size: 1.15rem; padding: 14px 28px; animation: ajak 1.6s ease-in-out infinite; }
+@keyframes ajak { 50% { transform: translateX(-50%) scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { .restart { animation: none; } }
+.lockchip { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); display: none; z-index: 2;
+  background: var(--chip); padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+.locked .post.ended .lockchip { display: block; }
+.dots, .count { display: none !important; }
+
+.nyawa { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; z-index: 3;
+  background: var(--chip); padding: 5px 9px; border-radius: 999px; pointer-events: none; }
+.nyawa svg { width: 16px; height: 15px; fill: #e8463c; }
+.nyawa svg.hilang { fill: none; stroke: rgba(255,255,255,.45); stroke-width: 1.6; }
+.lockchip { top: 80px; }
+@media (max-width: 600px) { .nyawa { top: calc(44px + var(--safe-top, env(safe-area-inset-top, 0px))); }
+  .lockchip { top: calc(80px + var(--safe-top, env(safe-area-inset-top, 0px))); } }
+.habis { position: fixed; inset: 0; z-index: 50; display: none; flex-direction: column; align-items: center;
+  justify-content: center; gap: 16px; padding: 28px; text-align: center; background: #0b0d10; color: var(--ink); }
+.habis.show { display: flex; }
+.habis h2 { font-family: var(--display); color: #e8463c; font-size: 2rem; margin: 0; }
+.habis p { margin: 0; max-width: 340px; line-height: 1.5; color: var(--muted); }
+.habis .hati { display: flex; gap: 6px; }
+.habis .hati svg { width: 28px; height: 26px; fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1.6; }
+.habis button { background: #e8463c; color: #fff; border: 0; padding: 14px 26px; border-radius: 999px; font-size: 1rem; }
+body.mati-habis .restart { display: none !important; }
+.nyawa .pemilik { font-size: .7rem; letter-spacing: .08em; color: #ffd27a; background: rgba(0,0,0,.45);
+  padding: 3px 8px; border-radius: 999px; }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap">
+
+<header><h1>Skuad Mustika · Siri 2: Selat Berkabus</h1><p>Buku TikTok · 34 post</p></header>
+<div class="phone"><div class="feed" id="feed"><section class="post"><div class="pages"><img src="img/p01-01.jpg" data-mati="1" alt="Post 1, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 1</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p02-01.jpg" alt="Post 2, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p02-02.webp" alt="Post 2, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p02-03.jpg" data-mati="1" alt="Post 2, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 2</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p03-01.jpg" data-mati="1" alt="Post 3, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 3</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p04-01.jpg" data-mati="1" alt="Post 4, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 4</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p05-01.jpg" alt="Post 5, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p05-02.webp" alt="Post 5, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p05-03.jpg" data-mati="1" alt="Post 5, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 5</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p06-01.jpg" alt="Post 6, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p06-02.webp" alt="Post 6, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p06-03.jpg" alt="Post 6, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p06-04.webp" alt="Post 6, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p06-05.jpg" data-mati="1" alt="Post 6, muka surat 5" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 6</span><span class="count">1/5</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p07-01.jpg" alt="Post 7, muka surat 1" style="--c1:rgb(7,18,16);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p07-02.webp" alt="Post 7, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p07-03.jpg" data-mati="1" alt="Post 7, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 7</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p08-01.jpg" alt="Post 8, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p08-02.webp" alt="Post 8, muka surat 2" style="--c1:rgb(2,6,6);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p08-03.jpg" data-mati="1" alt="Post 8, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 8</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p09-01.jpg" data-mati="1" alt="Post 9, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 9</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p10-01.jpg" alt="Post 10, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p10-02.webp" alt="Post 10, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p10-03.jpg" data-mati="1" alt="Post 10, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 10</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p11-01.jpg" data-mati="1" alt="Post 11, muka surat 1" style="--c1:rgb(7,17,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 11</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p12-01.jpg" alt="Post 12, muka surat 1" style="--c1:rgb(7,18,17);--c2:rgb(111,82,22)" loading="eager"><img src="img/p12-02.webp" alt="Post 12, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(42,31,9)" loading="eager"><img src="img/p12-03.jpg" alt="Post 12, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p12-04.webp" alt="Post 12, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p12-05.jpg" data-mati="1" alt="Post 12, muka surat 5" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label start">Post 12 · MULA DI SINI</span><span class="count">1/5</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p13-01.jpg" alt="Post 13, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p13-02.webp" alt="Post 13, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p13-03.jpg" alt="Post 13, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(21,38,82)" loading="lazy"><img src="img/p13-04.webp" alt="Post 13, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(7,14,32)" loading="lazy"><img src="img/p13-05.jpg" data-mati="1" alt="Post 13, muka surat 5" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 13</span><span class="count">1/5</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p14-01.jpg" data-mati="1" alt="Post 14, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 14</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p15-01.jpg" alt="Post 15, muka surat 1" style="--c1:rgb(4,8,7);--c2:rgb(55,41,12)" data-end="1" loading="eager"></div><span class="label">Post 15</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p16-01.jpg" alt="Post 16, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p16-02.webp" alt="Post 16, muka surat 2" style="--c1:rgb(2,6,6);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p16-03.jpg" data-mati="1" alt="Post 16, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 16</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p17-01.jpg" alt="Post 17, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(22,43,60)" loading="lazy"><img src="img/p17-02.webp" alt="Post 17, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(8,15,21)" loading="lazy"><img src="img/p17-03.jpg" data-mati="1" alt="Post 17, muka surat 3" style="--c1:rgb(7,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 17</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p18-01.jpg" alt="Post 18, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p18-02.webp" alt="Post 18, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p18-03.jpg" data-mati="1" alt="Post 18, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 18</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p19-01.jpg" alt="Post 19, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p19-02.webp" alt="Post 19, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p19-03.jpg" data-mati="1" alt="Post 19, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 19</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p20-01.jpg" alt="Post 20, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p20-02.webp" alt="Post 20, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p20-03.jpg" data-mati="1" alt="Post 20, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 20</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p21-01.jpg" data-mati="1" alt="Post 21, muka surat 1" style="--c1:rgb(7,17,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 21</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p22-01.jpg" alt="Post 22, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(22,43,60)" loading="lazy"><img src="img/p22-02.webp" alt="Post 22, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(8,15,21)" loading="lazy"><img src="img/p22-03.jpg" alt="Post 22, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(22,43,60)" loading="lazy"><img src="img/p22-04.webp" alt="Post 22, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(8,15,21)" loading="lazy"><img src="img/p22-05.jpg" data-mati="1" alt="Post 22, muka surat 5" style="--c1:rgb(7,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 22</span><span class="count">1/5</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p23-01.jpg" alt="Post 23, muka surat 1" style="--c1:rgb(7,18,16);--c2:rgb(15,38,70)" loading="lazy"><img src="img/p23-02.webp" alt="Post 23, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(6,14,27)" loading="lazy"><img src="img/p23-03.jpg" alt="Post 23, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(15,38,70)" loading="lazy"><img src="img/p23-04.webp" alt="Post 23, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(6,14,27)" loading="lazy"><img src="img/p23-05.jpg" alt="Post 23, muka surat 5" style="--c1:rgb(8,18,17);--c2:rgb(15,38,70)" loading="lazy"><img src="img/p23-06.webp" alt="Post 23, muka surat 6" style="--c1:rgb(2,6,7);--c2:rgb(6,14,27)" loading="lazy"><img src="img/p23-07.jpg" alt="Post 23, muka surat 7" style="--c1:rgb(7,18,17);--c2:rgb(15,38,70)" loading="lazy"><img src="img/p23-08.webp" alt="Post 23, muka surat 8" style="--c1:rgb(2,6,7);--c2:rgb(6,14,27)" loading="lazy"><img src="img/p23-09.jpg" alt="Post 23, muka surat 9" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p23-10.webp" alt="Post 23, muka surat 10" style="--c1:rgb(2,6,7);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p23-11.jpg" data-mati="1" alt="Post 23, muka surat 11" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 23</span><span class="count">1/11</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p24-01.jpg" alt="Post 24, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(89,66,34)" loading="lazy"><img src="img/p24-02.jpg" alt="Post 24, muka surat 2" style="--c1:rgb(8,18,17);--c2:rgb(15,38,70)" loading="lazy"><img src="img/p24-03.webp" alt="Post 24, muka surat 3" style="--c1:rgb(2,6,7);--c2:rgb(6,14,27)" loading="lazy"><img src="img/p24-04.jpg" data-mati="1" alt="Post 24, muka surat 4" style="--c1:rgb(7,17,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 24</span><span class="count">1/4</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p25-01.jpg" alt="Post 25, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(50,33,23)" loading="lazy"><img src="img/p25-02.webp" alt="Post 25, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(20,12,9)" loading="lazy"><img src="img/p25-03.jpg" data-mati="1" alt="Post 25, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 25</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p26-01.jpg" data-mati="1" alt="Post 26, muka surat 1" style="--c1:rgb(7,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 26</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p27-01.jpg" alt="Post 27, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(22,43,60)" loading="lazy"><img src="img/p27-02.webp" alt="Post 27, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(8,15,21)" loading="lazy"><img src="img/p27-03.jpg" data-mati="1" alt="Post 27, muka surat 3" style="--c1:rgb(7,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 27</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p28-01.jpg" data-mati="1" alt="Post 28, muka surat 1" style="--c1:rgb(8,18,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 28</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p29-01.jpg" alt="Post 29, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(89,66,34)" loading="lazy"><img src="img/p29-02.webp" alt="Post 29, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(33,25,12)" loading="lazy"><img src="img/p29-03.jpg" data-mati="1" alt="Post 29, muka surat 3" style="--c1:rgb(7,18,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 29</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p30-01.jpg" data-mati="1" alt="Post 30, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 30</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p31-01.jpg" alt="Post 31, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(89,66,34)" loading="lazy"><img src="img/p31-02.webp" alt="Post 31, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(33,25,12)" loading="lazy"><img src="img/p31-03.jpg" alt="Post 31, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(89,66,34)" loading="lazy"><img src="img/p31-04.webp" alt="Post 31, muka surat 4" style="--c1:rgb(2,6,7);--c2:rgb(33,25,12)" loading="lazy"><img src="img/p31-05.jpg" data-mati="1" alt="Post 31, muka surat 5" style="--c1:rgb(7,18,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 31</span><span class="count">1/5</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p32-01.jpg" alt="Post 32, muka surat 1" style="--c1:rgb(8,18,17);--c2:rgb(33,60,67)" loading="lazy"><img src="img/p32-02.webp" alt="Post 32, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(12,22,24)" loading="lazy"><img src="img/p32-03.jpg" data-mati="1" alt="Post 32, muka surat 3" style="--c1:rgb(8,18,17);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 32</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p33-01.jpg" alt="Post 33, muka surat 1" style="--c1:rgb(7,18,17);--c2:rgb(89,66,34)" loading="lazy"><img src="img/p33-02.webp" alt="Post 33, muka surat 2" style="--c1:rgb(2,6,7);--c2:rgb(33,25,12)" loading="lazy"><img src="img/p33-03.jpg" data-mati="1" alt="Post 33, muka surat 3" style="--c1:rgb(7,17,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 33</span><span class="count">1/3</span><div class="dots"><i class="on"></i><i class=""></i><i class=""></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section>
+<section class="post"><div class="pages"><img src="img/p34-01.jpg" data-mati="1" alt="Post 34, muka surat 1" style="--c1:rgb(7,17,16);--c2:rgb(82,14,13)" data-end="1" loading="eager"></div><span class="label">Post 34</span><span class="count">1/1</span><div class="dots"><i class="on"></i></div><span class="lockchip">🔒 Tamat · tak boleh patah balik</span><button class="restart" type="button">↺ Mula semula</button></section></div></div>
+<div class="habis" role="dialog" aria-label="Nyawa habis"><div class="hati"><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg><svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg></div><h2>Nyawa habis</h2><p>Kau dah guna kelima-lima nyawa dalam Siri 2: Selat Berkabus di telefon ni, jadi buku ni dah tertutup untuk telefon ni.</p><p>Rahsia Bilik Harta masih menunggu. Kongsi link ni dengan kawan: dia boleh cuba dengan telefon dia sendiri.</p><button type="button">Kongsi link dengan kawan</button></div>
+<nav aria-label="Navigasi">
+  <button id="up" type="button">▲ Post sebelum</button>
+  <button id="prev" type="button">◀ Selak kiri</button>
+  <button id="next" type="button">Selak kanan ▶</button>
+  <button id="down" type="button">Post seterusnya ▼</button>
+</nav>
+<p class="help">Macam TikTok: swipe kiri/kanan untuk selak muka surat, swipe atas untuk ke post seterusnya.
+Di halaman pilihan, swipe atas atau bawah ikut bilangan yang disebut. Anak panah papan kekunci pun boleh.</p>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add("framed");   // inside an app frame
+const feed = document.getElementById("feed");
+const posts = [...feed.querySelectorAll(".post")];
+const current = () => Math.round(feed.scrollTop / feed.clientHeight);
+var turn = function (dir) {
+  const strip = posts[current()].querySelector(".pages");
+  strip.scrollBy({ left: dir * strip.clientWidth, behavior: "smooth" });
+}
+var move = function (dir) {
+  const i = Math.min(posts.length - 1, Math.max(0, current() + dir));
+  posts[i].scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.getElementById("prev").onclick = () => turn(-1);
+document.getElementById("next").onclick = () => turn(1);
+document.getElementById("up").onclick = () => move(-1);
+document.getElementById("down").onclick = () => move(1);
+document.addEventListener("keydown", e => {
+  const k = { ArrowLeft: () => turn(-1), ArrowRight: () => turn(1), ArrowUp: () => move(-1), ArrowDown: () => move(1) }[e.key];
+  if (k) { e.preventDefault(); k(); }
+});
+posts.forEach(post => {
+  const strip = post.querySelector(".pages"), dots = [...post.querySelectorAll(".dots i")], count = post.querySelector(".count");
+  const n = dots.length;
+  strip.addEventListener("scroll", () => {
+    const p = Math.round(strip.scrollLeft / strip.clientWidth);
+    dots.forEach((d, k) => d.classList.toggle("on", k === p));
+    count.textContent = `${p + 1}/${n}`;
+    const again = post.querySelector(".restart");
+    if (again) again.classList.toggle("show", strip.children[p]?.dataset.end === "1");
+  }, { passive: true });
+});
+// The book opens on the MULA DI SINI post, which need not be the first one (decision 100: start in the middle)
+const start = Math.max(0, posts.findIndex(p => p.querySelector(".label.start")));
+feed.scrollTop = start * feed.clientHeight;
+// "Mula semula": back to page 1 of the MULA DI SINI post in one tap
+function restart() {
+  posts.forEach(post => { post.querySelector(".pages").scrollLeft = 0; });
+  feed.scrollTo({ top: start * feed.clientHeight, behavior: "smooth" });
+}
+document.querySelectorAll(".restart").forEach(b => b.addEventListener("click", restart));
+
+// DEMO (owner, 2026-12-06): an ending page locks the reader in place; only "Mula semula" moves on.
+let locked = false, timer = 0;
+function pageOf(post) { const s = post.querySelector(".pages"); return Math.round(s.scrollLeft / s.clientWidth); }
+function check() {
+  if (locked) return;
+  const post = posts[current()], strip = post.querySelector(".pages"), p = pageOf(post);
+  const again = post.querySelector(".restart");
+  if (again) again.classList.toggle("show", strip.children[p]?.dataset.end === "1");
+  if (strip.children[p]?.dataset.end !== "1") return;
+  locked = true;
+  feed.scrollTop = current() * feed.clientHeight;            // settle exactly on the ending, then freeze
+  strip.scrollLeft = p * strip.clientWidth;
+  post.classList.add("ended");
+  document.body.classList.add("locked");
+}
+feed.addEventListener("scroll", () => { clearTimeout(timer); timer = setTimeout(check, 160); }, { capture: true, passive: true });
+setTimeout(check, 300);
+const plainTurn = turn, plainMove = move;
+turn = d => { if (!locked) plainTurn(d); };
+move = d => { if (!locked) plainMove(d); };
+function unlock() {
+  locked = false;
+  document.body.classList.remove("locked");
+  posts.forEach(p => p.classList.remove("ended"));
+}
+document.querySelectorAll(".restart").forEach(b => b.addEventListener("click", unlock, { capture: true }));
+
+// Lives (decision 123): a death ending takes one; at 0 the book closes on this phone for good.
+(function () {
+  const MAX = 5, KEY = "nyawa:siri-2-selat-berkabus";
+  const bar = document.createElement("div"); bar.className = "nyawa"; bar.setAttribute("aria-label", "Nyawa");
+  document.querySelector(".phone").appendChild(bar);
+  const wall = document.querySelector(".habis");
+  function cookie() { const m = document.cookie.match(new RegExp("(?:^|; )" + KEY.replace(":", "\\:") + "=(\\d+)")); return m ? +m[1] : MAX; }
+  function local() { try { const v = localStorage.getItem(KEY); return v === null ? MAX : +v; } catch (e) { return MAX; } }
+  let lives = Math.min(local(), cookie());
+  function idb(write) {
+    try {
+      const req = indexedDB.open("buku-cyoa", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("nyawa");
+      req.onsuccess = () => {
+        const tx = req.result.transaction("nyawa", "readwrite"), store = tx.objectStore("nyawa");
+        if (write) { store.put(lives, KEY); return; }
+        const get = store.get(KEY);
+        get.onsuccess = () => { if (!owner && typeof get.result === "number" && get.result < lives) { lives = get.result; save(); show(); } };
+      };
+    } catch (e) {}
+  }
+  function save() {
+    try { localStorage.setItem(KEY, String(lives)); } catch (e) {}
+    document.cookie = KEY + "=" + lives + "; max-age=31536000; path=/; SameSite=Lax";
+    idb(true);
+  }
+  function show() {
+    bar.innerHTML = Array.from({ length: MAX }, (_, i) => i < lives ? `<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg>` : `<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.4-10.6-10.2C-.2 6.9 2.3 2 6.6 2c2.4 0 4.1 1.3 5.4 3.2C13.3 3.3 15 2 17.4 2c4.3 0 6.8 4.9 5.2 8.8C20.5 15.6 12 21 12 21z"/></svg>`.replace("<svg", '<svg class="hilang"')).join("");
+    bar.setAttribute("aria-label", "Nyawa " + lives + " daripada " + MAX);
+    if (lives <= 0) { document.body.classList.add("mati-habis"); wall.classList.add("show"); }
+  }
+  let counted = false, owner = false;
+  function onDeath(strip, p) {
+    if (counted || owner) return;
+    counted = true;
+    lives = Math.max(0, lives - 1); save(); show();
+    const chip = strip.closest(".post").querySelector(".lockchip");
+    if (chip) chip.textContent = lives > 0 ? "Nyawa tinggal " + lives : "Nyawa habis";
+  }
+  setInterval(() => {
+    if (!document.body.classList.contains("locked")) { counted = false; return; }
+    const post = document.querySelector(".post.ended"); if (!post) return;
+    const strip = post.querySelector(".pages"), p = Math.round(strip.scrollLeft / strip.clientWidth);
+    if (strip.children[p]?.dataset.mati === "1") onDeath(strip, p);
+  }, 250);
+  wall.querySelector("button").addEventListener("click", async () => {
+    const url = location.origin + location.pathname, text = "Aku dah habis nyawa dalam Siri 2: Selat Berkabus. Cuba kau pula: " + url;
+    try { if (navigator.share) { await navigator.share({ title: "Siri 2: Selat Berkabus", text, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(text); wall.querySelector("button").textContent = "Link disalin"; } catch (e) {}
+  });
+  if (lives < MAX) save();               // write back any store that was cleared
+  show(); idb(false);
+  // Owner link (decision 127): ?pemilik=<code> whose SHA-256 matches OWNER plays without lives and gives this phone
+  // its five lives back. Only the hash is in the page, so the code can't be read from it.
+  const OWNER = "b0f80939ea5f3a05368917bb8dfdda6cd1902973f7a39f78fbcd3449f4111edc", code = new URLSearchParams(location.search).get("pemilik");
+  if (OWNER && code && crypto.subtle) {
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(buf => {
+      const hex = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+      if (hex !== OWNER) return;
+      owner = true; lives = MAX; save(); show();
+      document.body.classList.remove("mati-habis"); wall.classList.remove("show");
+      bar.innerHTML = '<span class="pemilik">PEMILIK · tanpa nyawa</span>'; bar.setAttribute("aria-label", "Mod pemilik");
+    });
+  }
+})();
+</script>
