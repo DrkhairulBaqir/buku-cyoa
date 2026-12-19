@@ -91,6 +91,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .habis .hati svg { width: 28px; height: 26px; fill: none; stroke: rgba(255,255,255,.4); stroke-width: 1.6; }
 .habis button { background: #e8463c; color: #fff; border: 0; padding: 14px 26px; border-radius: 999px; font-size: 1rem; }
 body.mati-habis .restart { display: none !important; }
+.nyawa .pemilik { font-size: .7rem; letter-spacing: .08em; color: #ffd27a; background: rgba(0,0,0,.45);
+  padding: 3px 8px; border-radius: 999px; }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap">
 
@@ -223,7 +225,7 @@ document.querySelectorAll(".restart").forEach(b => b.addEventListener("click", u
         const tx = req.result.transaction("nyawa", "readwrite"), store = tx.objectStore("nyawa");
         if (write) { store.put(lives, KEY); return; }
         const get = store.get(KEY);
-        get.onsuccess = () => { if (typeof get.result === "number" && get.result < lives) { lives = get.result; save(); show(); } };
+        get.onsuccess = () => { if (!owner && typeof get.result === "number" && get.result < lives) { lives = get.result; save(); show(); } };
       };
     } catch (e) {}
   }
@@ -237,9 +239,9 @@ document.querySelectorAll(".restart").forEach(b => b.addEventListener("click", u
     bar.setAttribute("aria-label", "Nyawa " + lives + " daripada " + MAX);
     if (lives <= 0) { document.body.classList.add("mati-habis"); wall.classList.add("show"); }
   }
-  let counted = false;
+  let counted = false, owner = false;
   function onDeath(strip, p) {
-    if (counted) return;
+    if (counted || owner) return;
     counted = true;
     lives = Math.max(0, lives - 1); save(); show();
     const chip = strip.closest(".post").querySelector(".lockchip");
@@ -252,11 +254,23 @@ document.querySelectorAll(".restart").forEach(b => b.addEventListener("click", u
     if (strip.children[p]?.dataset.mati === "1") onDeath(strip, p);
   }, 250);
   wall.querySelector("button").addEventListener("click", async () => {
-    const url = location.href.split("#")[0], text = "Aku dah habis nyawa dalam Kota Seribu Pintu. Cuba kau pula: " + url;
+    const url = location.origin + location.pathname, text = "Aku dah habis nyawa dalam Kota Seribu Pintu. Cuba kau pula: " + url;
     try { if (navigator.share) { await navigator.share({ title: "Kota Seribu Pintu", text, url }); return; } } catch (e) { return; }
     try { await navigator.clipboard.writeText(text); wall.querySelector("button").textContent = "Link disalin"; } catch (e) {}
   });
   if (lives < MAX) save();               // write back any store that was cleared
   show(); idb(false);
+  // Owner link (decision 127): ?pemilik=<code> whose SHA-256 matches OWNER plays without lives and gives this phone
+  // its five lives back. Only the hash is in the page, so the code can't be read from it.
+  const OWNER = "b0f80939ea5f3a05368917bb8dfdda6cd1902973f7a39f78fbcd3449f4111edc", code = new URLSearchParams(location.search).get("pemilik");
+  if (OWNER && code && crypto.subtle) {
+    crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)).then(buf => {
+      const hex = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, "0")).join("");
+      if (hex !== OWNER) return;
+      owner = true; lives = MAX; save(); show();
+      document.body.classList.remove("mati-habis"); wall.classList.remove("show");
+      bar.innerHTML = '<span class="pemilik">PEMILIK · tanpa nyawa</span>'; bar.setAttribute("aria-label", "Mod pemilik");
+    });
+  }
 })();
 </script>
